@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="contenido">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+        <h2 style="color:#6b3f1e; font-size:26px;">
+            {% if vista == 'entrada' %}
+                📬 Bandeja de entrada
+                {% if no_leidos %}<span style="background:#c0392b; color:white; font-size:13px; padding:3px 10px; border-radius:15px; margin-left:10px;">{{ no_leidos }} nuevo{{ no_leidos|pluralize }}</span>{% endif %}
+            {% else %}
+                📤 Mensajes enviados
+            {% endif %}
+        </h2>
+        <a href="{% url 'enviar_mensaje' %}" class="btn">✉ Nuevo mensaje</a>
+    
+    </div>
+    
+
+    <div style="display:flex; gap:10px; margin-bottom:25px;">
+        <a href="{% url 'bandeja_entrada' %}" class="nav-inicio {% if vista == 'entrada' %}activo{% endif %}">📬 Entrada</a>
+        <a href="{% url 'mensajes_enviados' %}" class="nav-inicio {% if vista == 'enviados' %}activo{% endif %}">📤 Enviados</a>
+    </div>
+
+    {% if mensajes %}
+        {% for mensaje in mensajes %}
+        <div class="card" style="{% if not mensaje.leido and vista == 'entrada' %}border-left: 4px solid #d4a97a;{% endif %}">
+            <div style="display:flex; justify-content:space-between; align-items:start;">
+                <div>
+                    {% if not mensaje.leido and vista == 'entrada' %}
+                        <span style="font-size:11px; background:#f0e0cc; color:#6b3f1e; padding:2px 8px; border-radius:10px; margin-bottom:6px; display:inline-block;">No leído</span><br>
+                    {% endif %}
+                    <strong style="color:#6b3f1e;">
+                        {% if vista == 'entrada' %}De: {{ mensaje.remitente.username }}
+                        {% else %}Para: {{ mensaje.destinatario.username }}{% endif %}
+                    </strong>
+                    <span style="color:#9a7b5a; font-size:13px; margin-left:15px;">{{ mensaje.fecha|date:"d/m/Y H:i" }}</span>
+                    <p style="margin-top:6px; font-weight:bold;">{{ mensaje.asunto }}</p>
+                    <p style="color:#7a6552; margin-top:4px;">{{ mensaje.cuerpo|truncatewords:15 }}</p>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center; flex-shrink:0; margin-left:20px;">
+                    <a href="{% url 'ver_mensaje' mensaje.id %}">Ver</a>
+                    <a href="{% url 'eliminar_mensaje' mensaje.id %}" style="color:#c0392b;" onclick="return confirm('¿Eliminar este mensaje?')">🗑</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align:center; margin-top:60px;">
+            <p class="aviso">{% if vista == 'entrada' %}No tenés mensajes recibidos.{% else %}No enviaste ningún mensaje.{% endif %}</p>
+            
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

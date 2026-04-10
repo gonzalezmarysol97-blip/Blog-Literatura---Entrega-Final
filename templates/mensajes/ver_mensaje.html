@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="acerca">
+    <a href="{% url 'bandeja_entrada' %}" style="color:#9a7b5a; font-size:14px;">← Volver a la bandeja</a>
+
+    <h2 style="margin-top:15px; color:#6b3f1e;">{{ mensaje.asunto }}</h2>
+
+    <div style="display:flex; gap:30px; margin:15px 0; font-size:14px; color:#9a7b5a;">
+        <span><strong>De:</strong> {{ mensaje.remitente.username }}</span>
+        <span><strong>Para:</strong> {{ mensaje.destinatario.username }}</span>
+        <span><strong>Fecha:</strong> {{ mensaje.fecha|date:"d/m/Y H:i" }}</span>
+    </div>
+
+    <hr style="border-color:#e8d5be; margin:20px 0;">
+
+    <p style="line-height:1.9; color:#3a2e2e; font-size:16px;">{{ mensaje.cuerpo }}</p>
+
+    <div style="margin-top:30px; display:flex; gap:15px;">
+        <a href="{% url 'enviar_mensaje' %}?para={{ mensaje.remitente.username }}" class="btn">↩ Responder</a>
+        <a href="{% url 'eliminar_mensaje' mensaje.id %}" style="color:#c0392b;" onclick="return confirm('¿Eliminar este mensaje?')">🗑 Eliminar</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="acerca">
+    <span class="tag">{{ post.get_genero_display }}</span>
+    <span class="tag tag-formato" style="margin-left:8px;">{{ post.get_formato_display }}</span>
+    <h2 style="margin-top:15px; color:#6b3f1e;">{{ post.titulo }}</h2>
+    <p style="color:#9a7b5a; margin-bottom:20px;">{{ post.subtitulo }}</p>
+    <hr style="border-color:#e8d5be; margin:20px 0;">
+    <div style="line-height:1.9;">{{ post.contenido|safe }}</div>
+    {% if post.archivo %}
+        <a href="{{ post.archivo.url }}" class="btn" style="margin-top:25px; display:inline-block;" target="_blank">⬇ Descargar archivo</a>
+    {% endif %}
+    <br>
+    <a href="{% url 'lista_posts' %}" style="display:inline-block; margin-top:20px; color:#6b3f1e;">← Volver a publicaciones</a>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Buscar Post</h2>
+
+<form method="get">
+    <input type="text" name="query" placeholder="Buscar...">
+    <button type="submit">Buscar</button>
+</form>
+
+<hr>
+
+{% if resultados %}
+    {% for post in resultados %}
+        <h3>{{ post.titulo }}</h3>
+        <a href="{% url 'detalle' post.id %}">Ver</a>
+    {% endfor %}
+{% else %}
+    <p>No hay resultados</p>
+{% endif %}
+
+{% endblock %}

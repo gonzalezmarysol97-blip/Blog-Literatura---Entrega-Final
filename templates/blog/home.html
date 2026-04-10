@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="overlay">
+        <h1>Explorá los mejores artículos</h1>
+        <p>Descubrí contenido creado por la comunidad</p>
+
+        <div class="hero-links">
+            <a href="{% url 'lista_posts' %}" class="hero-btn">
+                📖 Páginas
+            </a>
+            <a href="{% url 'acerca_de' %}" class="hero-btn hero-btn-secundario">
+                👤 Acerca de
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="perfil">
+    <h2>👤 Mi Perfil</h2>
+    {% if perfil.avatar %}
+        <img src="{{ perfil.avatar.url }}" width="120" style="margin-bottom:15px;">
+    {% endif %}
+    <p><strong>Usuario:</strong> {{ perfil.usuario.username }}</p>
+    <p><strong>Nombre:</strong> {{ perfil.usuario.first_name }} {{ perfil.usuario.last_name }}</p>
+    <p><strong>Email:</strong> {{ perfil.usuario.email }}</p>
+    <p><strong>Biografía:</strong> {{ perfil.bio }}</p>
+    <p><strong>Fecha de nacimiento:</strong> {{ perfil.fecha_nacimiento }}</p>
+    <div style="display:flex; gap:15px; margin-top:25px;">
+        <a href="{% url 'editar_perfil' %}" class="btn">✏ Editar perfil</a>
+        <a href="{% url 'cambiar_password' %}" class="btn nav-btn-outline" style="background:transparent; color:#6b3f1e; border:1.5px solid #6b3f1e; padding:11px 30px; border-radius:25px; text-decoration:none;">🔒 Cambiar contraseña</a>
+    </div>
+</div>
+{% endblock %}

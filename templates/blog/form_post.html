@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<form method="post" enctype="multipart/form-data">
+    <h2>{{ accion }} publicación</h2>
+    {% csrf_token %}
+
+    <p>
+        <label>Título</label>
+        {{ form.titulo }}
+    </p>
+    <p>
+        <label>Subtítulo</label>
+        {{ form.subtitulo }}
+    </p>
+    <p>
+        <label>Contenido</label>
+        {{ form.contenido }}
+    </p>
+
+    <p>
+        <label>Género</label>
+        {{ form.genero }}
+    </p>
+
+    <div id="campo_otro_genero" style="display:none; margin-top:8px;">
+        <p>
+            <label>Especificá el género</label>
+            {{ form.genero_otro }}
+        </p>
+    </div>
+
+    <p>
+        <label>Formato del archivo</label>
+        {{ form.formato }}
+    </p>
+
+    <p>
+        <label>Subir archivo</label>
+        {{ form.archivo }}
+    </p>
+
+    <p>
+        <label>Imagen de portada (opcional)</label>
+        {{ form.imagen }}
+    </p>
+
+    <button type="submit">💾 Guardar</button>
+    <a href="{% url 'lista_posts' %}" style="margin-left:15px; color:#6b3f1e;">Cancelar</a>
+</form>
+
+<script>
+    function mostrarOtroGenero() {
+        var genero = document.getElementById('id_genero').value;
+        var campoOtro = document.getElementById('campo_otro_genero');
+        var inputOtro = document.getElementById('id_genero_otro');
+        if (genero === 'otro') {
+            campoOtro.style.display = 'block';
+            inputOtro.style.display = 'block';
+        } else {
+            campoOtro.style.display = 'none';
+            inputOtro.style.display = 'none';
+        }
+    }
+
+    // Al cargar la página, verificar si ya estaba seleccionado "otro" (para edición)
+    window.onload = function() {
+        mostrarOtroGenero();
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="contenido">
+    <h2 style="color:#6b3f1e; font-size:28px; margin-bottom:10px;">📚 Géneros para Explorar</h2>
+    <p style="color:#9a7b5a; margin-bottom:35px;">Encontrá tu próxima lectura según tu estado de ánimo.</p>
+
+    <div class="grid-autores">
+        {% for genero in generos %}
+        <div class="card-autor" style="text-align:center;">
+            <div style="font-size:48px; margin-bottom:10px;">{{ genero.emoji }}</div>
+            <h3>{{ genero.nombre }}</h3>
+            <p style="margin-top:12px; color:#5a4030; line-height:1.7;">{{ genero.descripcion }}</p>
+        </div>
+        {% empty %}
+            <p class="aviso">No hay géneros cargados aún.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

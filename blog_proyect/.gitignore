@@ -1,0 +1,7 @@
+__pycache__/
+db.sqlite3
+media/
+.env
+
+git rm --cached db.sqlite3
+git rm --cached -r __pycache__

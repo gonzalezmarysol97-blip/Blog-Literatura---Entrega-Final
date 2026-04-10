@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="contenido">
+    <h2 style="color:#6b3f1e; font-size:28px; margin-bottom:30px;">Publicaciones</h2>
+
+    {% if posts %}
+        {% for post in posts %}
+            <div class="card">
+                <div style="display:flex; gap:10px; margin-bottom:8px;">
+                    <span class="tag">{{ post.get_genero_display }}</span>
+                    <span class="tag tag-formato">{{ post.get_formato_display }}</span>
+                </div>
+                <h3>{{ post.titulo }}</h3>
+                <p>{{ post.subtitulo }}</p>
+
+                <div style="display:flex; gap:15px; align-items:center; margin-top:12px;">
+                    <a href="{% url 'detalle_post' post.id %}">Leer más</a>
+                    {% if post.archivo %}
+                        <a href="{{ post.archivo.url }}" target="_blank" style="color:#6b3f1e;">⬇ Descargar archivo</a>
+                    {% endif %}
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'editar_post' post.id %}">✏ Editar</a>
+                        <a href="{% url 'borrar_post' post.id %}" style="color:#c0392b;">🗑 Eliminar</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align:center; margin-top:60px;">
+            <p class="aviso">No hay páginas aún.</p>
+            <p class="aviso" style="margin-top:8px;">¡Sé el primero en publicar!</p>
+            <div style="margin-top:25px;">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'crear_post' %}" class="btn">+ Nueva publicación</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn">Iniciá sesión para publicar</a>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+
+    {% if user.is_authenticated and posts %}
+        <div style="margin-top:20px;">
+            <a href="{% url 'crear_post' %}" class="btn">+ Nueva publicación</a>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
